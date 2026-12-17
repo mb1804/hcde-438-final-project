@@ -12,7 +12,7 @@ import Row from 'react-bootstrap/Row';
 import Spinner from 'react-bootstrap/Spinner';
 import Stack from 'react-bootstrap/Stack';
 import GetAssignments, { fetchAssignments, mergeAssignments } from '../components/assignments'
-
+import FocusTimer from '../components/focus-timer'
 
 
 
@@ -206,7 +206,8 @@ async function resetAll() {
 
 // Modified: submit button, < GetAssignments />, added reset button
   return (
-    <div data-bs-theme={darkMode ? 'dark' : 'light'} className={darkMode ? 'home-dark' : 'home-light'}>
+    <div data-bs-theme={darkMode ? 'dark' : 'light'} className={`Home ${darkMode ? 'theme-dark' : 'theme-light'}`}>
+      <div className='home'>
       <Tabs
         id="home"
         activeKey={key}
@@ -236,7 +237,7 @@ async function resetAll() {
         </Form.Group> 
         </Col>          
             <Col xs="auto"className="my-1">
-          <Button varient="secondary" type="submit" disabled={syncing}>
+          <Button variant="secondary" type="submit" disabled={syncing}>
               {syncing ? "Syncing..." : "Submit"}
             </Button>
             </Col>
@@ -245,7 +246,7 @@ async function resetAll() {
           </div>
         </Tab>
         <Tab eventKey="focus" title="Focus">
-          content
+          <FocusTimer />
         </Tab>
         <Tab eventKey="settings" title="Settings">
           <Stack className='settings'gap={5} >
@@ -257,20 +258,19 @@ async function resetAll() {
         label="Dark Mode"
         checked={darkMode}
         onChange={(e) => setDarkMode(e.target.checked)}
-
             />
           </Form>
             </div>
           <div>
-            
-          <Button variant="danger" id="reset" onClick={resetAll}> Reset URL and Assignments </Button>
+          <Button variant="danger" id="reset" onClick={resetAll}> Reset all </Button>
           </div>
           <div>
-          <Button variant="secondary"  id="sign-out"  className='w-100"' onClick={logOutUser}> Log out </Button>
+          <Button variant="secondary"  id="sign-out" className="col-md-5 mx-auto" onClick={logOutUser}> Log out </Button>
           </div>
           </Stack>
         </Tab>
       </Tabs>
+    </div>
     </div>
   );
 }

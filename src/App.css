@@ -79,9 +79,9 @@ max-width: 100%;
   min-height: 100vh;
 }
 
-[data-bs-theme=dark] .home-dark {
-  color: var(--bs-primary-text-emphasis);
-  background-color: var(--bs-primary-bg-subtle);
+[data-bs-theme=dark] .home {
+  color: var(--bs-light-text-emphasis);
+  background-color: var(--bs-secondary-bg-subtle);
 }
 
 /* countdown css */
@@ -107,6 +107,28 @@ max-width: 100%;
   aspect-ratio: 1/1;
 
 }
+
+/*focus timer css */
+.focus-timer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  margin: 0 auto;
+}
+
+#timer-message{
+  font-size: x-large;
+}
+
+
+
+.timer{
+  font-size: xxx-large;
+}
+
+
 
 /* not found page css */
 .not-found {

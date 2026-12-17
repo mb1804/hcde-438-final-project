@@ -48,7 +48,7 @@ function AuthForm() {
     return (
       <div className="auth-page">
         <div className="nav">
-        <Navbar className="bg-body-tertiary w-100">
+        <Navbar className="bg-body-light w-100">
         <Container fluid>
           <Navbar.Brand className="text-wrap">
             <img
