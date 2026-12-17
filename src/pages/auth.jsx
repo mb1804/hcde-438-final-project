@@ -58,7 +58,7 @@ function AuthForm() {
               height="30"
               className="d-inline-block align-top"
             />{' '}
-            Assignment Countdown and Tracker
+            Assignment Countdown & Tracker
           </Navbar.Brand>
         </Container>
       </Navbar>
