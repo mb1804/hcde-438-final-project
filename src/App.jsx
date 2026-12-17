@@ -1,9 +1,9 @@
-import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { BrowserRouter as Router, Route, Routes, Navigate } from "react-router-dom";
 import './App.css'
-//import Countdown from "./components/countdown";
 import 'bootstrap/dist/css/bootstrap.min.css';
-import AuthForm from './auth';
-import Home from './home';
+import AuthForm from './pages/auth';
+import Home from './pages/home';
+import NotFound from './pages/not-found';
 
 
 function App() {
@@ -11,10 +11,10 @@ function App() {
   return (
 <Router>
       <Routes>
+      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="/login" element={<AuthForm />} />
       <Route path="/home" element={<Home />} /> 
-        <Route path="/login" element={<AuthForm />} />
-        {/* Catch-all 404 route: matches any URL the routes above don't */}
-        {/*<Route path="*" element={<NotFound />} /> */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
 

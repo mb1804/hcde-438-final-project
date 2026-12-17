@@ -1,8 +1,14 @@
 import ICAL from "ical.js";
-import Countdown from './components/countdown';
+import Countdown from './countdown';
 import Form from 'react-bootstrap/Form';
 import Card from 'react-bootstrap/Card';
 import Stack from 'react-bootstrap/Stack';
+import Col from 'react-bootstrap/Col';
+import Row from 'react-bootstrap/Row';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faTrash } from '@fortawesome/free-solid-svg-icons'
+
+
 
 
 // AI : made a new fuction
@@ -64,16 +70,24 @@ function GetAssignments({ assignments, onToggle, onDelete }) {
     
 return (
   <div className="assignment-container">
+    <Stack gap={2}>
     {assignments.map((a) => (
-    <Card className="assignment"  key={a.uid}>
-    <Stack direction="horizontal" gap={4}>
-        <b style={{ textDecoration: a.completed ? "line-through" : "none" }}>
+    <Card body border="secondary" className="card w-74 mb-3" key={a.uid} >
+    <Row className="align-items-center g-3">
+    <Col xs={4} >
+    <b style={{ textDecoration: a.completed ? "line-through" : "none" }}>
               {a.summary}
-        </b>
-        {a.end && <p>Due: {a.end.toLocaleString()}</p>}
-        {a.completed ? <span>Completed</span> : <Countdown dueDate={a.end} />}
-    <div className="vr" />
-    <Form>
+    </b>
+    </Col>
+    <Col className="text-center">
+    {a.end && <p>Due: {a.end.toLocaleString()}</p>}
+    </Col>
+    <Col className="text-end">
+    {a.completed ? <span>Completed</span> : <Countdown dueDate={a.end} />}
+    </Col>
+    <Col>
+    <div className="d-flex align-items-center justify-content-md-end gap-4">
+    <div className="vr" id="vr" />
     <Form.Check
             type="checkbox"
             id={`completed-${a.uid}`}
@@ -81,16 +95,20 @@ return (
             onChange={() => onToggle(a.uid)}
             aria-label="completed"
               />
-     </Form>
+
       <button
+              className="delete" 
               onClick={() => onDelete(a.uid)}
               aria-label={`Delete ${a.summary}`}
             >
-              Delete
+              <FontAwesomeIcon icon={faTrash} />
             </button>
-    </Stack>
+        </div>
+    </Col>
+    </Row>
     </Card>
     ))}
+    </Stack>
   </div>
 );
 }

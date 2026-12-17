@@ -2,10 +2,32 @@ import { useState, useEffect } from 'react'
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { useNavigate } from "react-router-dom";
 import { doc, getDoc, setDoc, deleteDoc, serverTimestamp } from "firebase/firestore";
-import { db, auth } from './firebase';
+import { db, auth } from '../firebase';
 import Tab from 'react-bootstrap/Tab';
 import Tabs from 'react-bootstrap/Tabs';
-import GetAssignments, { fetchAssignments, mergeAssignments } from './assignments'
+import Button from 'react-bootstrap/Button';
+import Col from 'react-bootstrap/Col';
+import Form from 'react-bootstrap/Form';
+import Row from 'react-bootstrap/Row';
+import Spinner from 'react-bootstrap/Spinner';
+import Stack from 'react-bootstrap/Stack';
+import GetAssignments, { fetchAssignments, mergeAssignments } from '../components/assignments'
+
+
+
+
+function useDarkMode() {
+  const [darkMode, setDarkMode] = useState(() =>
+    localStorage.getItem('theme') === 'dark'
+  );
+
+  useEffect(() => {
+    localStorage.setItem('theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
+
+  return [darkMode, setDarkMode];
+}
+
 
 function Home() {
 // Modified: kept consts such as user, error, assignments, url, key, navigate
@@ -19,6 +41,7 @@ function Home() {
   const [syncing, setSyncing] = useState(false);
   const [error, setError] = useState("");
   const [user, setUser] = useState(null);
+  const [darkMode, setDarkMode] = useDarkMode();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -176,11 +199,14 @@ async function resetAll() {
   }
 
   // Modified: added loading
-    if (loading && user) return <p>Loading...</p>;
+    if (loading && user) return <Spinner animation="border" role="status"> 
+                                <span className="visually-hidden">Loading...</span> 
+                                </Spinner>;
+
 
 // Modified: submit button, < GetAssignments />, added reset button
   return (
-    <div>
+    <div data-bs-theme={darkMode ? 'dark' : 'light'} className={darkMode ? 'home-dark' : 'home-light'}>
       <Tabs
         id="home"
         activeKey={key}
@@ -190,31 +216,59 @@ async function resetAll() {
         <Tab eventKey="home" title="Assignments">
           < GetAssignments assignments={assignments} onToggle={toggleCompleted} onDelete={deleteAssignment}
           /> 
-          <form onSubmit={handleSubmit} className="add-form">
-          <input
-            id="new-task"
-            type="text"
+          <div className='input'>
+          <Form onSubmit={handleSubmit} noValidate>
+          <Row>
+          <Col  xs="auto" className="my-1">
+          <Form.Group>
+          <Form.Control 
+            placeholder="Canvas ICS URL"
+            type="url"
             value={url}
+            isInvalid={!!error}
             onChange={(e) => {
               setUrl(e.target.value);
               setError('');
             }}/>
-          <button type="submit" disabled={syncing}>
-              {syncing ? "Syncing..." : "Submit"}
-            </button>
-          </form>
-          {error && (
-          <p role="alert" className="error">
+          <Form.Control.Feedback type="invalid">
             {error}
-          </p>
-        )}
+        </Form.Control.Feedback> 
+        </Form.Group> 
+        </Col>          
+            <Col xs="auto"className="my-1">
+          <Button varient="secondary" type="submit" disabled={syncing}>
+              {syncing ? "Syncing..." : "Submit"}
+            </Button>
+            </Col>
+            </Row>
+          </Form>
+          </div>
         </Tab>
         <Tab eventKey="focus" title="Focus">
           content
         </Tab>
         <Tab eventKey="settings" title="Settings">
-          <button className="button" id="sign-out" onClick={logOutUser}> Sign out</button>
-          <button className="button" id="reset" onClick={resetAll}> Reset </button>
+          <Stack className='settings'gap={5} >
+            <div className='dark-mode-toggle'>
+            <Form>
+          <Form.Check
+        type="switch"
+        id="custom-switch"
+        label="Dark Mode"
+        checked={darkMode}
+        onChange={(e) => setDarkMode(e.target.checked)}
+
+            />
+          </Form>
+            </div>
+          <div>
+            
+          <Button variant="danger" id="reset" onClick={resetAll}> Reset URL and Assignments </Button>
+          </div>
+          <div>
+          <Button variant="secondary"  id="sign-out"  className='w-100"' onClick={logOutUser}> Log out </Button>
+          </div>
+          </Stack>
         </Tab>
       </Tabs>
     </div>
