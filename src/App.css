@@ -82,6 +82,7 @@ max-width: 100%;
 [data-bs-theme=dark] .home {
   color: var(--bs-light-text-emphasis);
   background-color: var(--bs-secondary-bg-subtle);
+  min-height: 100vh;
 }
 
 /* countdown css */
