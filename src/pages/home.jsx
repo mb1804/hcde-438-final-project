@@ -265,7 +265,7 @@ async function resetAll() {
           <Button variant="danger" id="reset" onClick={resetAll}> Reset all </Button>
           </div>
           <div>
-          <Button variant="secondary"  id="sign-out" className="col-md-5 mx-auto" onClick={logOutUser}> Log out </Button>
+          <Button variant="secondary"  id="sign-out" className="w-100" onClick={logOutUser}> Log out </Button>
           </div>
           </Stack>
         </Tab>
